@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HIRN-LOS | Satirisches Reflexionskarten-Deck</title>
+  <meta name="description" content="HIRN-LOS ist ein satirisches Reflexionskarten-Deck für Menschen mit zu viel Kopf und zu wenig Pause.">
+  <meta name="theme-color" content="#E9A23B">
+  <meta property="og:title" content="HIRN-LOS">
+  <meta property="og:description" content="Sprüche für Menschen mit zu viel Kopf und zu wenig Pause.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hirnlos.pages.dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#home" data-view="home" aria-label="HIRN-LOS Startseite">
+      <span class="brand-mark">HL</span>
+      <span>
+        <strong>HIRN-LOS</strong>
+        <small>Zu viel Kopf. Zu wenig Pause.</small>
+      </span>
+    </a>
+
+    <nav class="top-nav" aria-label="Hauptnavigation">
+      <button class="nav-link active" type="button" data-view="home">Start</button>
+      <button class="nav-link" type="button" data-view="draw">Ziehen</button>
+      <button class="nav-link" type="button" data-view="browse">Browse</button>
+      <button class="nav-link" type="button" data-view="favorites">Favoriten</button>
+      <button class="nav-link" type="button" data-view="notes">Notizen</button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <section class="view view-home active" id="home" aria-labelledby="homeTitle">
+      <div class="hero">
+        <p class="eyebrow">Satirisches Reflexionskarten-Deck</p>
+        <h1 id="homeTitle">Sprüche für Menschen mit zu viel Kopf und zu wenig Pause.</h1>
+        <p class="lead">100 Karten. 14 Cluster. Ein bisschen Schmunzeln, ein bisschen Wiedererkennen, ein bisschen weniger innerer Lärm.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-view="draw">Karte ziehen</button>
+          <button class="btn btn-secondary" type="button" data-open-modal="premiumModal">Premium freischalten</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" aria-label="Deck Statistik">
+        <article class="stat-card"><strong id="totalCards">100</strong><span>Karten</span></article>
+        <article class="stat-card"><strong>14</strong><span>Cluster</span></article>
+        <article class="stat-card"><strong id="freeCards">30</strong><span>frei</span></article>
+        <article class="stat-card"><strong id="premiumCards">70</strong><span>Premium</span></article>
+      </div>
+
+      <section class="panel">
+        <h2>Was du hier bekommst</h2>
+        <div class="feature-list">
+          <article>
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <h3>Karten ziehen</h3>
+            <p>Swipe nach links zum Überspringen, nach rechts zum Favorisieren. Oder nutze die Buttons.</p>
+          </article>
+          <article>
+            <i class="fa-solid fa-filter" aria-hidden="true"></i>
+            <h3>Cluster filtern</h3>
+            <p>Von Beziehung bis Alltagsabsurdität: Du steuerst, welcher Denkfilm heute laufen darf.</p>
+          </article>
+          <article>
+            <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+            <h3>Notizen sammeln</h3>
+            <p>Halte kurze Reflexionen fest. Lokal im Browser, ohne Account, ohne Backend.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="view view-draw" id="draw" aria-labelledby="drawTitle">
+      <div class="section-head">
+        <p class="eyebrow">Karte ziehen</p>
+        <h1 id="drawTitle">Ein Satz. Eine Frage. Kein Ausweichmanöver.</h1>
+      </div>
+      <div class="filter-row" id="clusterFilters" aria-label="Cluster Filter"></div>
+      <div class="draw-area">
+        <article class="hirn-card" id="activeCard" tabindex="0" aria-live="polite">
+          <span class="card-cluster" id="activeCardCluster">HIRN-LOS</span>
+          <h2 id="activeCardText">Karte wird geladen.</h2>
+          <p id="activeCardReflection">Einen Moment.</p>
+          <span class="card-count" id="activeCardCount">0 / 100</span>
+        </article>
+        <div class="swipe-actions" aria-label="Kartenaktionen">
+          <button class="round-btn" type="button" id="skipCard" aria-label="Karte überspringen"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+          <button class="btn btn-primary" type="button" id="drawCard">Neue Karte</button>
+          <button class="round-btn" type="button" id="favoriteCard" aria-label="Karte favorisieren"><i class="fa-solid fa-heart" aria-hidden="true"></i></button>
+        </div>
+        <div class="note-box">
+          <label for="quickNote">Kurz notieren</label>
+          <textarea id="quickNote" rows="4" placeholder="Was trifft gerade einen Nerv?"></textarea>
+          <button class="btn btn-secondary" type="button" id="saveQuickNote">Notiz speichern</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view view-browse" id="browse" aria-labelledby="browseTitle">
+      <div class="section-head">
+        <p class="eyebrow">Browse</p>
+        <h1 id="browseTitle">Alle Karten im Überblick.</h1>
+      </div>
+      <div class="toolbar">
+        <label class="search-field">
+          <span class="sr-only">Karten suchen</span>
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="searchCards" type="search" placeholder="Suchen nach Text, Frage oder Cluster">
+        </label>
+        <select id="browseCluster" aria-label="Cluster auswählen"></select>
+      </div>
+      <div class="card-grid" id="cardGrid"></div>
+    </section>
+
+    <section class="view view-favorites" id="favorites" aria-labelledby="favoritesTitle">
+      <div class="section-head">
+        <p class="eyebrow">Favoriten</p>
+        <h1 id="favoritesTitle">Die Sätze, die hängen geblieben sind.</h1>
+      </div>
+      <div class="card-grid" id="favoritesGrid"></div>
+    </section>
+
+    <section class="view view-notes" id="notes" aria-labelledby="notesTitle">
+      <div class="section-head">
+        <p class="eyebrow">Notizen</p>
+        <h1 id="notesTitle">Deine gesammelten Mini-Erkenntnisse.</h1>
+      </div>
+      <div class="notes-list" id="notesList"></div>
+    </section>
+
+    <section class="view view-booking" id="booking" aria-labelledby="bookingTitle">
+      <div class="section-head">
+        <p class="eyebrow">Coaching</p>
+        <h1 id="bookingTitle">Wenn aus einem Spruch ein echtes Thema wird.</h1>
+        <p class="lead">Schreib kurz, worum es geht. Die Anfrage öffnet dein E-Mail-Programm und geht an Sourceweb Consulting e.U.</p>
+      </div>
+      <form class="booking-form" id="bookingForm">
+        <label>Name<input type="text" id="bookingName" autocomplete="name" required></label>
+        <label>E-Mail<input type="email" id="bookingEmail" autocomplete="email" required></label>
+        <label>Anliegen<textarea id="bookingMessage" rows="6" required placeholder="Worum geht es grob?"></textarea></label>
+        <button class="btn btn-primary" type="submit">Anfrage vorbereiten</button>
+      </form>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <button class="bottom-link active" type="button" data-view="home" aria-label="Start"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Start</span></button>
+    <button class="bottom-link" type="button" data-view="draw" aria-label="Karte ziehen"><i class="fa-solid fa-clone" aria-hidden="true"></i><span>Ziehen</span></button>
+    <button class="bottom-link" type="button" data-view="browse" aria-label="Browse"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Browse</span></button>
+    <button class="bottom-link" type="button" data-view="favorites" aria-label="Favoriten"><i class="fa-solid fa-heart" aria-hidden="true"></i><span>Favs</span></button>
+    <button class="bottom-link" type="button" data-view="notes" aria-label="Notizen"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i><span>Notizen</span></button>
+  </nav>
+
+  <button class="booking-fab" type="button" data-view="booking" aria-label="Coaching Anfrage öffnen">
+    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+  </button>
+
+  <div class="modal" id="premiumModal" role="dialog" aria-modal="true" aria-labelledby="premiumTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Modal schließen"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <p class="eyebrow">Premium</p>
+      <h2 id="premiumTitle">70 weitere Karten freischalten.</h2>
+      <p>Aktuell läuft HIRN-LOS im Demo-Modus. Du kannst Premium mit dem Code <strong>HIRNLOS2026</strong> aktivieren.</p>
+      <label>Premium-Code<input type="text" id="premiumCode" placeholder="Code eingeben"></label>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" id="activatePremium">Freischalten</button>
+        <button class="btn btn-secondary" type="button" data-close-modal>Später</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/cards.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
